@@ -31,50 +31,33 @@ package middlewares
 
 import (
 	"net/http"
+	"strings"
 
 	"example.com/rest-api/utils"
 	"github.com/gin-gonic/gin"
 )
 
-func Authenticate(context *gin.Context) {
-	// -------------------------------------------------------------------------
-	// STEP 1 — Read token from Authorization header
-	// -------------------------------------------------------------------------
-	token := context.Request.Header.Get("Authorization")
-
-	// If no token provided → reject immediately
-	if token == "" {
-		context.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
-			"message": "Unauthorized: Missing token",
-		})
+func Authenticate(c *gin.Context) {
+	authHeader := c.GetHeader("Authorization")
+	if authHeader == "" {
+		c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"message": "Missing token"})
 		return
 	}
 
-	// -------------------------------------------------------------------------
-	// STEP 2 — Validate the token
-	//   This checks:
-	//     • Signature (HMAC)
-	//     • Expiration time ("exp" claim)
-	//     • Proper structure
-	// -------------------------------------------------------------------------
+	parts := strings.Split(authHeader, " ")
+	if len(parts) != 2 || parts[0] != "Bearer" {
+		c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"message": "Invalid token format"})
+		return
+	}
+
+	token := parts[1]
+
 	userId, err := utils.ValidateToken(token)
 	if err != nil {
-		context.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
-			"message": "Invalid token",
-		})
+		c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"message": "Invalid token"})
 		return
 	}
 
-	// -------------------------------------------------------------------------
-	// STEP 3 — Inject userId into Gin context
-	//   This makes userId available to all route handlers, e.g.:
-	//       userId := context.GetInt64("userId")
-	// -------------------------------------------------------------------------
-	context.Set("userId", userId)
-
-	// -------------------------------------------------------------------------
-	// STEP 4 — Allow request to continue
-	//   If we don't call Next(), Gin stops processing here.
-	// -------------------------------------------------------------------------
-	context.Next()
+	c.Set("userId", userId)
+	c.Next()
 }
