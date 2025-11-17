@@ -1,0 +1,10 @@
+PUT http://localhost:8080/events/0
+Content-Type: application/json
+Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImR1bW15dGVzdDJAZXhhbXBsZS5jb20iLCJleHAiOjE3NjM0MDk4NjcsInVzZXJJZCI6Mn0.1T9A8988GcV3RIMniapmN-6h54oCFXz6w9jMSPJ9jKM
+
+{
+  "name": "Updated Test Event",
+  "description": "This is an updated test event description",
+  "location": "Updated location China Lake",
+  "dateTime": "2025-02-01T10:00:00Z"
+}

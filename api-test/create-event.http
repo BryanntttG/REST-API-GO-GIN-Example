@@ -1,0 +1,10 @@
+POST http://localhost:8080/events
+Content-Type: application/json
+Authorization:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImR1bW15dGVzdEBleGFtcGxlLmNvbSIsImV4cCI6MTc2MzQxMTkyMywidXNlcklkIjoxfQ.9wbDiES843_7rDwT2utBoqzy-s0_l802YLNIQ1Z0SBE
+
+{
+  "name": "JWT Auth Verification Event ",
+  "description": "Another test event to verify JWT auth works correctly, again and again.",
+  "location": "Test Location 4",
+  "dateTime": "2025-01-01T15:30:00Z"
+}
